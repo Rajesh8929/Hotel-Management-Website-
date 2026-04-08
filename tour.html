@@ -1,0 +1,306 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link
+        href="https://cdn.jsdelivr.net/npm/remixicon@3.5.0/fonts/remixicon.css"
+        rel="stylesheet"
+    />
+    <link rel="stylesheet" href="style.css" />
+    <title>Velvet Meridian - Take a Tour</title>
+    <style>
+       
+        .tour-details__container {
+            padding-top: 6rem; 
+        }
+
+        .tour-details__header {
+            text-align: center;
+            margin-bottom: 3rem;
+        }
+
+        .tour-details__video-wrapper {
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: var(--box-shadow);
+            margin-bottom: 2rem;
+        }
+
+        .tour-details__video {
+            width: 100%;
+            height: 500px;
+        }
+
+        .tour-details__description {
+            color: var(--text-light);
+            margin-bottom: 1.5rem;
+            line-height: 1.7;
+        }
+
+        .tour-details__itinerary {
+            margin-bottom: 2rem;
+        }
+
+        .tour-details__itinerary-title {
+            font-size: 1.8rem;
+            font-weight: 600;
+            color: var(--primary-color);
+            margin-bottom: 1rem;
+        }
+
+        .tour-details__itinerary-list {
+            list-style: none;
+            padding: 0;
+            margin-left: 2rem;
+        }
+
+        .tour-details__itinerary-list li {
+            margin-bottom: 1rem;
+            padding-left: 1rem;
+            position: relative;
+        }
+
+        .tour-details__itinerary-list li::before {
+            content: '•';
+            position: absolute;
+            left: 0;
+            color: var(--secondary-color); 
+        }
+
+        .tour-details__highlights {
+            margin-bottom: 2rem;
+        }
+
+        .tour-details__highlights-title {
+            font-size: 1.8rem;
+            font-weight: 600;
+            color: var(--primary-color);
+            margin-bottom: 1rem;
+        }
+
+        .tour-details__highlights-list {
+            list-style: none;
+            padding: 0;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1rem;
+        }
+
+        .tour-details__highlights-list li {
+            background-color: var(--extra-light);
+            padding: 1.5rem;
+            border-radius: 8px;
+            box-shadow: var(--box-shadow);
+            transition: var(--transition);
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .tour-details__highlights-list li:hover {
+            transform: translateY(-5px);
+        }
+
+        .tour-details__highlights-list li i {
+            font-size: 2rem;
+            color: var(--secondary-color);
+        }
+
+        .tour-details__booking {
+            background-color: var(--extra-light);
+            padding: 2rem;
+            border-radius: 8px;
+            text-align: center;
+            box-shadow: var(--box-shadow);
+            margin-bottom: 2rem;
+        }
+
+        .tour-details__booking-title {
+            font-size: 2rem;
+            font-weight: 600;
+            color: var(--primary-color);
+            margin-bottom: 1rem;
+        }
+
+        .tour-details__booking-button {
+            display: inline-block;
+            padding: 1rem 2rem;
+            background-color: var(--secondary-color);
+            color: var(--tertiary-color);
+            text-decoration: none;
+            font-weight: 500;
+            border-radius: 5px;
+            transition: var(--transition);
+            border: none;
+            cursor: pointer;
+            font-size: 1.2rem;
+        }
+
+        .tour-details__booking-button:hover {
+            background-color: #8c6e42;
+        }
+
+        .tour-details__back-link {
+            display: inline-flex;
+            align-items: center;
+            color: var(--secondary-color);
+            text-decoration: none;
+            font-weight: 500;
+            transition: color 0.3s ease-in-out;
+        }
+
+        .tour-details__back-link:hover {
+            color: var(--primary-color);
+        }
+
+        .tour-details__back-link i {
+            margin-right: 0.5rem;
+            font-size: 1.2rem;
+        }
+
+        
+        @media (max-width: 768px) {
+            .tour-details__highlights-list {
+                grid-template-columns: 1fr;
+            }
+
+            .tour-details__video {
+                height: 300px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <nav class="nav-wrapper">
+        <div class="nav__bar">
+            <div class="nav__header">
+                <a href="index.html" class="logo nav__logo">
+                    <div class="logo__icon">H</div>
+                    <span class="logo__text">HOTEL<br /><span class="logo__brand">Velvet Meridian</span></span>
+                </a>
+                <button class="nav__menu__btn" id="menu-btn" aria-expanded="false" aria-controls="nav-links">
+                    <i class="ri-menu-line"></i>
+                </button>
+            </div>
+            <ul class="nav__links" id="nav-links">
+                <li><a href="index.html#home" data-scroll="home">Home</a></li>
+                <li><a href="index.html#about" data-scroll="about">Discover</a></li>
+                <li><a href="index.html#room" data-scroll="room">Suites</a></li>
+                <li><a href="index.html#feature" data-scroll="feature">Indulgences</a></li>
+                <li><a href="index.html#menu" data-scroll="menu">Savor</a></li>
+                <li><a href="index.html#news" data-scroll="news">Journal</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <main class="section__container tour-details__container">
+        <div class="tour-details__header">
+            <h2 class="section__header">Virtual Tour</h2>
+            <p class="section__subheader">Embark on a Visual Journey</p>
+        </div>
+        <div class="tour-details__video-wrapper">
+            <img src="hotel.jpg">
+        </div>
+        <div class="tour-details__description section__description">
+            Experience the Velvet Meridian from the comfort of your own home.  This virtual tour
+            will guide you through our luxurious accommodations, stunning amenities, and
+            breathtaking views.
+        </div>
+
+        <div class="tour-details__itinerary">
+            <h3 class="tour-details__itinerary-title">Tour Highlights</h3>
+            <ul class="tour-details__itinerary-list">
+                <li><strong>Lobby & Arrival:</strong>  Begin your tour in our grand lobby, experiencing the welcoming ambiance and elegant design.</li>
+                <li><strong>Luxurious Suites:</strong> Explore our meticulously designed suites, each offering a unique blend of comfort and style.</li>
+                <li><strong>Dining Venues:</strong>  Take a peek at our world-class restaurants and bars, where culinary excellence awaits.</li>
+                <li><strong>Amenities & Facilities:</strong> Discover our state-of-the-art fitness center, spa, and other exclusive amenities.</li>
+                <li><strong>Event Spaces:</strong>  See our stunning event spaces, perfect for weddings, conferences, and special occasions.</li>
+                <li><strong>Outdoor Views:</strong>  Enjoy panoramic views of the city skyline and surrounding landscape.</li>
+            </ul>
+        </div>
+
+        <div class="tour-details__highlights">
+            <h3 class="tour-details__highlights-title">Why Take Our Virtual Tour?</h3>
+            <ul class="tour-details__highlights-list">
+                <li><i class="ri-eye-line"></i> Get a realistic preview of our hotel.</li>
+                <li><i class="ri-time-line"></i> Save time and plan your visit efficiently.</li>
+                <li><i class="ri-map-pin-line"></i> Explore all areas of the hotel at your own pace.</li>
+                <li><i class="ri-heart-line"></i>  Get inspired for your next stay or event.</li>
+            </ul>
+        </div>
+
+        <div class="tour-details__booking">
+            <h3 class="tour-details__booking-title">Ready to Experience the Velvet Meridian?</h3>
+            <a href="index.html#room" class="tour-details__booking-button">Book Your Stay</a>
+        </div>
+
+        <a href="index.html" class="tour-details__back-link"><i class="ri-arrow-left-s-line"></i> Back to Home</a>
+    </main>
+
+    <footer class="footer">
+        <div class="footer__container">
+            <div class="footer__col">
+                <a href="index.html#home" class="footer__logo logo">
+                    <div class="logo__icon">H</div>
+                    <span class="logo__text">HOTEL<br /><span class="logo__brand">Velvet Meridian</span></span>
+                </a>
+                <p class="footer__description">
+                    Experience the epitome of luxury and comfort. Your journey to an unforgettable stay begins here.
+                </p>
+                <ul class="footer__socials">
+                    <li><a href="#"><i class="ri-youtube-fill"></i></a></li>
+                    <li><a href="#"><i class="ri-instagram-line"></i></a></li>
+                    <li><a href="#"><i class="ri-facebook-fill"></i></a></li>
+                    <li><a href="#"><i class="ri-linkedin-fill"></i></a></li>
+                </ul>
+            </div>
+            <div class="footer__col">
+                <h4>Services</h4>
+                <ul class="footer__links">
+                    <li><a href="#">Online Booking</a></li>
+                    <li><a href="#">Concierge Services</a></li>
+                    <li><a href="#">In-Room Dining</a></li>
+                    <li><a href="#">Special Offers</a></li>
+                    <li><a href="#">Event Planning</a></li>
+                </ul>
+            </div>
+            <div class="footer__col footer__contact-info">
+                <h4>Contact Us</h4>
+                <ul>
+                    <li><i class="ri-phone-fill"></i><p>+91 9876543210</p></li>
+                    <li><i class="ri-mail-line"></i><p>info@hotelvelvetmeridian.com</p></li>
+                    <li><i class="ri-map-pin-2-fill"></i><p>123 Luxury Lane, City Center, State</p></li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer__bar">
+            &copy; 2025 Velvet Meridian. All rights reserved.
+        </div>
+    </footer>
+
+    <script>
+        document.getElementById('menu-btn').addEventListener('click', function() {
+            document.getElementById('nav-links').classList.toggle('active');
+            this.setAttribute('aria-expanded', this.getAttribute('aria-expanded') === 'false' ? 'true' : 'false');
+        });
+
+        document.querySelectorAll('a[data-scroll]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+
+                document.querySelector(this.getAttribute('href')).scrollIntoView({
+                    behavior: 'smooth'
+                });
+
+                const menuBtn = document.getElementById('menu-btn');
+                const navLinks = document.getElementById('nav-links');
+                if (navLinks.classList.contains('active')) {
+                    navLinks.classList.remove('active');
+                    menuBtn.setAttribute('aria-expanded', 'false');
+                }
+            });
+        });
+    </script>
+</body>
+</html>

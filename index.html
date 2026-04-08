@@ -1,0 +1,359 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link href="https://cdn.jsdelivr.net/npm/remixicon@3.5.0/fonts/remixicon.css" rel="stylesheet" />
+    <link rel="stylesheet" href="style.css" />
+    <title>Velvet Meridian - Where Luxury Unfolds</title>
+</head>
+<body>
+
+    <nav class="nav-wrapper">
+        <div class="nav__bar">
+            <div class="nav__header">
+                <a href="#home" class="logo nav__logo">
+                    <div class="logo__icon">H</div>
+                    <span class="logo__text">HOTEL<br /><span class="logo__brand">Velvet Meridian</span></span>
+                </a>
+                <button class="nav__menu__btn" id="menu-btn" aria-expanded="false" aria-controls="nav-links">
+                    <i class="ri-menu-line"></i>
+                </button>
+            </div>
+
+            <ul class="nav__links" id="nav-links">
+                <li><a href="#home" data-scroll="home">Home</a></li>
+                <li><a href="#about" data-scroll="about">Discover</a></li>
+                <li><a href="#room" data-scroll="room">Suites</a></li>
+                <li><a href="#feature" data-scroll="feature">Features</a></li>
+                <li><a href="#menu" data-scroll="menu">Menu</a></li>
+
+                <li><a href="login.html" id="login-link">Login</a></li>
+                <li><a href="#" id="logout-link" style="display:none;">Logout</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <header class="hero" id="home">
+        <div class="hero__container section__container">
+            <div class="hero__image-wrapper">
+                <img src="header.jpg" alt="Luxurious Hotel Lobby" class="hero__image">
+            </div>
+            <div class="hero__content">
+                <p class="hero__subtitle section__subheader">Your Sanctuary Awaits</p>
+                <h1 class="hero__title">Unveil a Realm of Timeless Elegance</h1>
+                <p class="hero__description">
+                    Experience unparalleled luxury and bespoke service in the heart of the city.
+                    Your perfect escape begins here.
+                </p>
+                <a href="embark_journey.html" class="btn btn--outline">Embark on a Journey</a>
+            </div>
+        </div>
+        <div class="hero__divider">
+            <svg viewBox="0 0 1440 120" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <path d="M0 24L120 32C240 40 480 72 720 72C960 72 1200 40 1320 32L1440 24V120H0V24Z" fill="var(--secondary-color-light)"/>
+            </svg>
+        </div>
+    </header>
+    <section class="book-now" id="book-now">
+        <div class="book-now__container section__container">
+            <h2 class="book-now__title section__subheader">Ready to Indulge?</h2>
+            <form action="/" class="book-now__form">
+                <div class="input__group">
+                    <label for="arrival" class="input__label">Arrival</label>
+                    <input type="date" id="arrival" class="input__field" placeholder="Choose Date" />
+                    <i class="ri-calendar-line input__icon"></i>
+                </div>
+                <div class="input__group">
+                    <label for="departure" class="input__label">Departure</label>
+                    <input type="date" id="departure" class="input__field" placeholder="Choose Date" />
+                    <i class="ri-calendar-line input__icon"></i>
+                </div>
+                <div class="input__group">
+                    <label for="guests" class="input__label">Guests</label>
+                    <select id="guests" class="input__field">
+                        <option value="1">1 Guest</option>
+                        <option value="2">2 Guests</option>
+                        <option value="3">3 Guests</option>
+                        <option value="4+">4+ Guests</option>
+                    </select>
+                    <i class="ri-user-line input__icon"></i>
+                </div>
+                <button type="submit" class="btn btn--secondary btn--block">Check Availability</button>
+            </form>
+        </div>
+    </section>
+
+    <section class="story" id="about">
+        <div class="story__container section__container">
+            <div class="story__content">
+                <p class="story__subtitle section__subheader">Our Narrative</p>
+                <h2 class="story__title section__header">Where Heritage Meets Modernity</h2>
+                <p class="story__description">
+                    Step into a world where timeless elegance and contemporary design intertwine.
+                    At Velvet Meridian, we believe in crafting experiences that resonate with the soul.
+                    Discover the <strong>rich history</strong> and <strong>unique character</strong> that define our haven.
+                </p>
+                <p class="story__description">
+                    From our meticulously curated suites to our exceptional dining experiences, every detail
+                    is designed to elevate your stay. We are more than just a hotel; we are a gateway to
+                    unforgettable moments.
+                </p>
+                <a href="explore.html" class="btn btn--outline">Explore Our Story</a>
+            </div>
+            <div class="story__images">
+                <div class="story__image story__image--1" data-parallax="0.1">
+                    <img src="about-1.jpg" alt="Elegant Interior">
+                </div>
+                <div class="story__image story__image--2" data-parallax="0.2">
+                    <img src="about-2.jpg" alt="Comfortable Lounge Area">
+                </div>
+            </div>
+        </div>
+        <div class="story__divider">
+            <svg viewBox="0 0 1440 120" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <path d="M0 96L120 88C240 80 480 48 720 48C960 48 1200 80 1320 88L1440 96V0H0V96Z" fill="var(--extra-light)"/>
+            </svg>
+        </div>
+    </section>
+
+    <section class="suites" id="room">
+        <div class="suites__container section__container">
+            <p class="suites__subtitle section__subheader">Our Exquisite Accommodations</p>
+            <h2 class="suites__title section__header">Select Your Sanctuary</h2>
+            <div class="suites__grid">
+                <div class="suite__card">
+                    <div class="suite__image-wrapper">
+                        <img src="room-1.jpg" alt="Deluxe Suite" class="suite__image">
+                    </div>
+                    <div class="suite__details">
+                        <h3 class="suite__name">Deluxe Suite</h3>
+                        <p class="suite__description">
+                            Indulge in spacious comfort with elegant décor and premium amenities.
+                            Perfect for solo travelers or couples seeking a refined experience.
+                        </p>
+                        <ul class="suite__amenities">
+                            <li><i class="ri-ruler-line"></i> 50 sq m</li>
+                            <li><i class="ri-user-2-line"></i> Sleeps 2</li>
+                        </ul>
+                        <div class="suite__pricing">
+                            <span class="suite__price">₹32,000</span> <span class="suite__night">/night</span>
+                        </div>
+                        <a href="deluxe-suite.html" class="btn btn--outline">View Details</a>
+                    </div>
+                </div>
+                <div class="suite__card">
+                    <div class="suite__image-wrapper">
+                        <img src="room-2.jpg" alt="Family Suite" class="suite__image">
+                    </div>
+                    <div class="suite__details">
+                        <h3 class="suite__name">Family Suite</h3>
+                        <p class="suite__description">
+                            Spacious and interconnected rooms offering a comfortable stay for families.
+                            Enjoy a dedicated living area and ample space for everyone.
+                        </p>
+                        <ul class="suite__amenities">
+                            <li><i class="ri-ruler-line"></i> 80 sq m</li>
+                            <li><i class="ri-group-line"></i> Sleeps 4</li>
+                        </ul>
+                        <div class="suite__pricing">
+                            <span class="suite__price">₹45,000</span> <span class="suite__night">/night</span>
+                        </div>
+                        <a href="family-suite.html" class="btn btn--outline">View Details</a>
+                    </div>
+                </div>
+                <div class="suite__card">
+                    <div class="suite__image-wrapper">
+                        <img src="room-3.jpg" alt="Luxury Penthouse" class="suite__image">
+                    </div>
+                    <div class="suite__details">
+                        <h3 class="suite__name">Luxury Penthouse</h3>
+                        <p class="suite__description">
+                            Experience the epitome of luxury with breathtaking views, a private terrace,
+                            and exclusive amenities. Unforgettable indulgence awaits.
+                        </p>
+                        <ul class="suite__amenities">
+                            <li><i class="ri-ruler-line"></i> 120 sq m</li>
+                            <li><i class="ri-king-bed-line"></i> King Bed</li>
+                        </ul>
+                        <div class="suite__pricing">
+                            <span class="suite__price">₹65,000</span> <span class="suite__night">/night</span>
+                        </div>
+                        <a href="penthouse-suite.html" class="btn btn--outline">View Details</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="experience" id="experience">
+        <div class="experience__container section__container">
+            <div class="experience__video-wrapper">
+                <video src="luxury.mp4" autoplay muted loop class="experience__video"></video>
+                <div class="experience__overlay">
+                    </div>
+            </div>
+            <div class="experience__content">
+                <p class="experience__subtitle section__subheader">A Glimpse Inside</p>
+                <h2 class="experience__title section__header">Immerse Yourself in Our World</h2>
+                <p class="experience__description">
+                    Witness the allure of Velvet Meridian through this exclusive preview.
+                    From our opulent interiors to our serene ambiance, discover the essence of our luxury retreat.
+                </p>
+                <a href="tour.html" class="btn btn--outline">Take the Visual Tour</a>
+            </div>
+        </div>
+    </section>
+
+    <section class="indulgences" id="feature">
+        <div class="indulgences__container section__container">
+            <p class="indulgences__subtitle section__subheader">Our Signature Offerings</p>
+            <h2 class="indulgences__title section__header">The Art of Exceptional Service</h2>
+            <div class="indulgences__grid">
+                <div class="indulgence__card">
+                    <span class="indulgence__icon"><i class="ri-thumb-up-line"></i></span>
+                    <h4 class="indulgence__name">Highly Acclaimed</h4>
+                    <p class="indulgence__description">Consistently recognized for our exceptional hospitality and guest satisfaction.</p>
+                </div>
+                <div class="indulgence__card">
+                    <span class="indulgence__icon"><i class="ri-time-line"></i></span>
+                    <h4 class="indulgence__name">Tranquil Ambiance</h4>
+                    <p class="indulgence__description">Experience serene and undisturbed moments in our thoughtfully designed spaces.</p>
+                </div>
+                <div class="indulgence__card">
+                    <span class="indulgence__icon"><i class="ri-map-pin-line"></i></span>
+                    <h4 class="indulgence__name">Prime Location</h4>
+                    <p class="indulgence__description">Situated in the heart of the city, offering easy access to key attractions.</p>
+                </div>
+                <div class="indulgence__card">
+                    <span class="indulgence__icon"><i class="ri-close-circle-line"></i></span>
+                    <h4 class="indulgence__name">Hassle-Free Cancellation</h4>
+                    <p class="indulgence__description">Enjoy the flexibility of free cancellation on most bookings.</p>
+                </div>
+                <div class="indulgence__card">
+                    <span class="indulgence__icon"><i class="ri-wallet-line"></i></span>
+                    <h4 class="indulgence__name">Flexible Payments</h4>
+                    <p class="indulgence__description">Choose from a variety of secure and convenient payment options.</p>
+                </div>
+                <div class="indulgence__card">
+                    <span class="indulgence__icon"><i class="ri-gift-line"></i></span>
+                    <h4 class="indulgence__name">Exclusive Offers</h4>
+                    <p class="indulgence__description">Unlock special deals and curated packages for an enhanced stay.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="dining" id="menu">
+        <div class="dining__container section__container">
+            <div class="dining__header">
+                <div>
+                    <p class="dining__subtitle section__subheader">Culinary Delights</p>
+                    <h2 class="dining__title section__header">A Taste of Excellence</h2>
+                </div>
+                <div class="dining__nav section__nav">
+                    <button class="dining__nav-btn" aria-label="Previous Menu Item"><i class="ri-arrow-left-line"></i></button>
+                    <button class="dining__nav-btn" aria-label="Next Menu Item"><i class="ri-arrow-right-line"></i></button>
+                </div>
+            </div>
+            <ul class="dining__menu-items">
+                <li class="dining__menu-item">
+                    <img src="menu-1.jpg" alt="Eggs & Bacon" class="dining__menu-image">
+                    <div class="dining__menu-details">
+                        <h4 class="dining__menu-name">Eggs & Bacon</h4>
+                        <p class="dining__menu-description">A classic start to your day, prepared with the finest ingredients.</p>
+                    </div>
+                </li>
+                <li class="dining__menu-item">
+                    <img src="menu-2.jpg" alt="Tea or Coffee" class="dining__menu-image">
+                    <div class="dining__menu-details">
+                        <h4 class="dining__menu-name">Artisan Tea & Coffee</h4>
+                        <p class="dining__menu-description">A selection of premium teas and expertly brewed coffees.</p>
+                    </div>
+                </li>
+                <li class="dining__menu-item">
+                    <img src="menu-3.jpg" alt="Chia Oatmeal" class="dining__menu-image">
+                    <div class="dining__menu-details">
+                        <h4 class="dining__menu-name">Nutritious Chia Oatmeal</h4>
+                        <p class="dining__menu-description">A healthy and delicious way to begin your morning.</p>
+                    </div>
+                </li>
+                <li class="dining__menu-item">
+                <img src="menu-3.jpg" alt="Chia Oatmeal" class="dining__menu-image">
+                <div class="dining__menu-details">
+                    <h4 class="dining__menu-name">Nutritious Chia Oatmeal</h4>
+                    <p class="dining__menu-description">A healthy and delightful breakfast option.</p>
+                </div>
+            </li>
+            <li class="dining__menu-item">
+                <img src="menu-4.jpg" alt="Fruit Parfait" class="dining__menu-image">
+                <div class="dining__menu-details">
+                    <h4 class="dining__menu-name">Fresh Fruit Parfait</h4>
+                    <p class="dining__menu-description">A refreshing medley of seasonal fruits and yogurt.</p>
+                </div>
+            </li>
+            <li class="dining__menu-item">
+                <img src="menu-5.jpg" alt="Marmalade Selection" class="dining__menu-image">
+                <div class="dining__menu-details">
+                    <h4 class="dining__menu-name">House-made Marmalade Selection</h4>
+                    <p class="dining__menu-description">A delightful assortment of citrus preserves.</p>
+                </div>
+            </li>
+            <li class="dining__menu-item">
+                <img src="menu-6.jpg" alt="Cheese Plate" class="dining__menu-image">
+                <div class="dining__menu-details">
+                    <h4 class="dining__menu-name">Artisanal Cheese Plate</h4>
+                    <p class="dining__menu-description">A curated selection of local and international cheeses.</p>
+                </div>
+            </li>
+            <li class="dining__menu-item">
+                <img src="menu-7.jpg" alt="Seafood Platter" class="dining__menu-image">
+                <div class="dining__menu-details">
+                    <h4 class="dining__menu-name">Chef's Special Seafood Platter</h4>
+                    <p class="dining__menu-description">A delectable assortment of the freshest seafood.</p>
+                </div>
+            </li>
+            <li class="dining__menu-item">
+                <img src="menu-8.jpg" alt="Chocolate Lava Cake" class="dining__menu-image">
+                <div class="dining__menu-details">
+                    <h4 class="dining__menu-name">Decadent Chocolate Lava Cake</h4>
+                    <p class="dining__menu-description">Warm chocolate cake with a molten center.</p>
+                </div>
+            </li>
+
+                </ul>
+                
+                <script>
+    document.addEventListener("DOMContentLoaded", () => {
+        
+        const loginLink = document.getElementById("login-link");
+        const logoutLink = document.getElementById("logout-link");
+        
+
+        fetch("session_status.php")
+            .then(res => res.json())
+            .then(data => {
+                if (data.logged_in) {
+                    loginLink.style.display = "none";
+                    logoutLink.style.display = "inline-block";
+                }
+            });
+
+        logoutLink.addEventListener("click", (e) => {
+            e.preventDefault();
+            
+            fetch("logout.php", { method: "POST" })
+                .then(res => res.json())
+                .then(data => {
+                    if (data.success) {
+                        window.location.href = "login.html";
+                    }
+                });
+        });
+    });
+    
+    </script>
+</body>
+</html>
+                
+        

@@ -1,0 +1,396 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link
+        href="https://cdn.jsdelivr.net/npm/remixicon@3.5.0/fonts/remixicon.css"
+        rel="stylesheet"
+    />
+    <link rel="stylesheet" href="styles1.css" />
+    <title>Velvet Meridian - Penthouse Suite</title>
+
+    <style>
+   
+      .modal { display: none; }
+      .modal[aria-hidden="false"] { display: block; }
+
+   
+      .modal__backdrop {
+        position: fixed;
+        inset: 0;
+        background: rgba(0,0,0,0.55);
+        backdrop-filter: blur(4px);
+        animation: fadeIn 0.35s ease forwards;
+        z-index: 999;
+      }
+
+   
+      .modal__dialog {
+        position: fixed;
+        left: 50%;
+        top: 50%;
+        transform: translate(-50%,-50%) scale(0.9);
+        opacity: 0;
+        background: rgba(255,255,255,0.95);
+        backdrop-filter: blur(6px);
+        padding: 1.35rem;
+        border-radius: 14px;
+        max-width: 560px;
+        width: 94%;
+        box-shadow: 0 22px 48px rgba(0,0,0,0.28);
+        z-index: 1000;
+        animation: zoomIn 0.36s cubic-bezier(.2,.9,.3,1) forwards;
+      }
+
+      @keyframes zoomIn {
+        to { transform: translate(-50%,-50%) scale(1); opacity: 1; }
+      }
+      @keyframes fadeIn {
+        from { opacity: 0; } to { opacity: 1; }
+      }
+
+  
+      .modal__row { margin-bottom: .75rem; display:flex; flex-direction:column; gap:.35rem; }
+      .modal__row label { font-size: .92rem; font-weight: 600; color:#222; }
+      .modal__row input, .modal__row textarea, .modal__row select {
+        padding: .6rem; border:1px solid #e0e0e0; border-radius:10px; font-size:.96rem; transition: all .22s ease; background:#fff;
+      }
+      .modal__row input:focus, .modal__row textarea:focus {
+        border-color: #0b6efd;
+        box-shadow: 0 6px 18px rgba(11,110,253,0.12);
+        outline: none;
+      }
+
+   
+      .modal__actions { display:flex; gap:.7rem; align-items:center; margin-top:1rem; }
+      .btn { cursor:pointer; border:none; padding:.7rem 1.15rem; border-radius:10px; font-weight:700; font-size:.95rem; transition: all .22s ease; }
+      .btn--primary {
+        background: linear-gradient(135deg,#0b6efd,#1d82ff);
+        color:#fff;
+        box-shadow: 0 6px 20px rgba(11,110,253,0.28);
+      }
+      .btn--primary:hover { transform: translateY(-3px); box-shadow: 0 10px 28px rgba(11,110,253,0.36); }
+      .btn--secondary { background:#6c757d; color:#fff; box-shadow: 0 6px 14px rgba(0,0,0,0.12); }
+      .btn--secondary:hover { transform: translateY(-2px); background:#5c636a; }
+      .btn[disabled] { opacity:.6; cursor:not-allowed; transform:none !important; }
+
+      .field-error { color:#c62828; font-size:.84rem; display:none; }
+
+
+      #booking-msg { font-size:.95rem; min-width:120px; }
+
+
+      @media (max-width:520px) {
+        .modal__dialog { padding: 1rem; border-radius:12px; width: 96%; }
+      }
+    </style>
+</head>
+<body>
+    <nav class="nav-wrapper">
+        <div class="nav__bar">
+            <div class="nav__header">
+                <a href="index.html" class="logo nav__logo">
+                    <div class="logo__icon">H</div>
+                    <span class="logo__text">HOTEL<br /><span class="logo__brand">Velvet Meridian</span></span>
+                </a>
+                <button class="nav__menu__btn" id="menu-btn" aria-expanded="false" aria-controls="nav-links">
+                    <i class="ri-menu-line"></i>
+                </button>
+            </div>
+            <ul class="nav__links" id="nav-links">
+                <li><a href="index.html#home" data-scroll="home">Home</a></li>
+                <li><a href="index.html#about" data-scroll="about">Discover</a></li>
+                <li><a href="index.html#room" data-scroll="room">Suites</a></li>
+                <li><a href="index.html#feature" data-scroll="feature">Indulgences</a></li>
+                <li><a href="index.html#menu" data-scroll="menu">Savor</a></li>
+                <li><a href="index.html#news" data-scroll="news">Journal</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <main class="section__container room-details__container">
+        <div class="room-details__header">
+            <h2 class="section__header">Penthouse Suite</h2>
+            <p class="section__subheader">Unparalleled Luxury and Views</p>
+        </div>
+        <div class="room-details__grid">
+            <div class="room-details__images">
+                <div class="room-details__image-main">
+                    <img src="penthouse-suite-main.jpg" alt="Penthouse Suite Main Image">
+                </div>
+                <div class="room-details__image-gallery">
+                    <img src="penthouse-suite-gallery-1.jpg" alt="Penthouse Suite Gallery Image 1">
+                    <img src="penthouse-suite-gallery-2.jpg" alt="Penthouse Suite Gallery Image 2">
+                    <img src="penthouse-suite-gallery-3.jpg" alt="Penthouse Suite Gallery Image 3">
+                </div>
+            </div>
+            <div class="room-details__content">
+                <p class="room-details__description section__description">
+                    Experience the ultimate in luxury in our Penthouse Suite.  This expansive suite features
+                    a master bedroom, a separate living area, a dining area, and a private terrace with
+                    breathtaking panoramic views.
+                </p>
+                <h3 class="room-details__amenities-title">Amenities</h3>
+                <ul class="room-details__amenities-list">
+                    <li><i class="ri-wifi-line"></i> Complimentary Wi-Fi</li>
+                    <li><i class="ri-tv-2-line"></i> Flat-screen Smart TV</li>
+                    <li><i class="ri-airplay-line"></i> Individually Controlled Air Conditioning</li>
+                    <li><i class="ri-coffee-line"></i> Nespresso Coffee Maker</li>
+                    <li><i class="ri-hotel-bed-line"></i> King-sized Bed with Premium Linens</li>
+                    <li><i class="ri-door-open-line"></i> Large Private Terrace</li>
+                    <li><i class="ri-takeout-box-line"></i> Mini-bar (stocked on request)</li>
+                    <li><i class="ri-safe-line"></i> In-room Safe</li>
+                    <li><i class="ri-flashlight-line"></i> Iron and Ironing Board</li>
+                    <li><i class="ri-phone-line"></i> Direct Dial Telephone</li>
+                    <li><i class="ri-bath-line"></i> En-suite Bathroom with Luxury Toiletries</li>
+                     <li><i class="ri-bath-line"></i> Additional Half Bathroom</li>
+                    <li><i class="ri-hairpin-line"></i> Hair Dryer</li>
+                    <li><i class="ri-group-line"></i> Separate Living and Dining Areas</li>
+                </ul>
+                <div class="room-details__pricing">
+                    <p class="room-details__price">₹60,000 <span class="room-details__night">/night</span></p>
+               
+                    <button id="open-booking" class="btn btn--secondary">Book Now</button>
+                </div>
+                <a href="index.html#room" class="room-details__back-link"><i class="ri-arrow-left-s-line"></i> Back to Suites</a>
+            </div>
+        </div>
+    </main>
+
+    <footer class="footer">
+        <div class="footer__container">
+            <div class="footer__col">
+                <a href="index.html#home" class="footer__logo logo">
+                    <div class="logo__icon">H</div>
+                    <span class="logo__text">HOTEL<br /><span class="logo__brand">Velvet Meridian</span></span>
+                </a>
+                <p class="footer__description">
+                    Experience the epitome of luxury and comfort. Your journey to an unforgettable stay begins here.
+                </p>
+                <ul class="footer__socials">
+                    <li><a href="#"><i class="ri-youtube-fill"></i></a></li>
+                    <li><a href="#"><i class="ri-instagram-line"></i></a></li>
+                    <li><a href="#"><i class="ri-facebook-fill"></i></a></li>
+                    <li><a href="#"><i class="ri-linkedin-fill"></i></a></li>
+                </ul>
+            </div>
+            <div class="footer__col">
+                <h4>Services</h4>
+                <ul class="footer__links">
+                    <li><a href="#">Online Booking</a></li>
+                    <li><a href="#">Concierge Services</a></li>
+                    <li><a href="#">In-Room Dining</a></li>
+                    <li><a href="#">Special Offers</a></li>
+                    <li><a href="#">Event Planning</a></li>
+                </ul>
+            </div>
+            <div class="footer__col footer__contact-info">
+                <h4>Contact Us</h4>
+                <ul>
+                    <li><i class="ri-phone-fill"></i><p>+91 9876543210</p></li>
+                    <li><i class="ri-mail-line"></i><p>info@hotelvelvetmeridian.com</p></li>
+                    <li><i class="ri-map-pin-2-fill"></i><p>123 Luxury Lane, City Center, State</p></li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer__bar">
+            &copy; 2025 Velvet Meridian. All rights reserved.
+        </div>
+    </footer>
+
+  
+    <div id="booking-modal" class="modal" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="booking-title">
+      <div class="modal__backdrop" id="modal-backdrop" tabindex="-1"></div>
+
+      <div class="modal__dialog" role="document" aria-describedby="booking-msg">
+        <h3 id="booking-title">Book the Penthouse Suite</h3>
+
+        <form id="booking-form" autocomplete="off" novalidate>
+       
+            <input type="hidden" name="room_slug" value="penthouse-suite">
+            <input type="hidden" name="room_name" value="Penthouse Suite">
+            <input type="hidden" name="price" value="60000">
+
+            <div class="modal__row">
+                <label for="guest_name">Full name</label>
+                <input id="guest_name" name="guest_name" required>
+                <span class="field-error" id="err-name">Please enter your name.</span>
+            </div>
+
+            <div class="modal__row">
+                <label for="guest_email">Email</label>
+                <input id="guest_email" name="guest_email" type="email" required>
+                <span class="field-error" id="err-email">Please enter a valid email.</span>
+            </div>
+
+            <div style="display:flex;gap:.6rem;">
+              <div class="modal__row" style="flex:1;">
+                <label for="checkin">Check-in</label>
+                <input id="checkin" name="checkin" type="date" required>
+                <span class="field-error" id="err-checkin">Select check-in date.</span>
+              </div>
+              <div class="modal__row" style="flex:1;">
+                <label for="checkout">Check-out</label>
+                <input id="checkout" name="checkout" type="date" required>
+                <span class="field-error" id="err-checkout">Select check-out date (after check-in).</span>
+              </div>
+            </div>
+
+            <div style="display:flex;gap:.6rem;">
+              <div class="modal__row" style="flex:0 0 120px;">
+                <label for="adults">Adults</label>
+                <input id="adults" name="adults" type="number" min="1" value="2" required>
+              </div>
+              <div class="modal__row" style="flex:0 0 120px;">
+                <label for="children">Children</label>
+                <input id="children" name="children" type="number" min="0" value="0">
+              </div>
+            </div>
+
+            <div class="modal__row">
+                <label for="notes">Notes (optional)</label>
+                <textarea id="notes" name="notes" rows="3"></textarea>
+            </div>
+
+            <div class="modal__actions">
+                <button type="submit" class="btn btn--primary" id="confirm-booking">Confirm Booking</button>
+                <button type="button" id="cancel-booking" class="btn">Cancel</button>
+                <div id="booking-msg" aria-live="polite" style="margin-left:auto;font-size:.95rem;"></div>
+            </div>
+        </form>
+      </div>
+    </div>
+
+    <script>
+ 
+        document.getElementById('menu-btn').addEventListener('click', function() {
+            const navLinks = document.getElementById('nav-links');
+            navLinks.classList.toggle('active');
+            this.setAttribute('aria-expanded', this.getAttribute('aria-expanded') === 'false' ? 'true' : 'false');
+        });
+
+ 
+        document.querySelectorAll('a[data-scroll]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) target.scrollIntoView({ behavior: 'smooth' });
+                const menuBtn = document.getElementById('menu-btn');
+                const navLinks = document.getElementById('nav-links');
+                if (navLinks.classList.contains('active')) {
+                    navLinks.classList.remove('active');
+                    menuBtn.setAttribute('aria-expanded', 'false');
+                }
+            });
+        });
+
+        (function () {
+          const openBtn = document.getElementById('open-booking');
+          const modal = document.getElementById('booking-modal');
+          const backdrop = document.getElementById('modal-backdrop');
+          const cancelBtn = document.getElementById('cancel-booking');
+          const bookingForm = document.getElementById('booking-form');
+          const bookingMsg = document.getElementById('booking-msg');
+          const confirmBtn = document.getElementById('confirm-booking');
+
+          function showModal() {
+            modal.setAttribute('aria-hidden', 'false');
+            document.getElementById('guest_name').focus();
+            document.body.style.overflow = 'hidden';
+          }
+
+          function hideModal() {
+            modal.setAttribute('aria-hidden', 'true');
+            bookingForm.reset();
+            hideAllErrors();
+            bookingMsg.textContent = '';
+            document.body.style.overflow = '';
+            openBtn.focus();
+          }
+
+          openBtn.addEventListener('click', showModal);
+          cancelBtn.addEventListener('click', hideModal);
+          backdrop.addEventListener('click', hideModal);
+
+          function showError(id) {
+            const el = document.getElementById(id);
+            if (el) el.style.display = 'block';
+          }
+          function hideError(id) {
+            const el = document.getElementById(id);
+            if (el) el.style.display = 'none';
+          }
+          function hideAllErrors() {
+            ['err-name','err-email','err-checkin','err-checkout'].forEach(hideError);
+          }
+
+          bookingForm.addEventListener('submit', async (e) => {
+            e.preventDefault();
+            hideAllErrors();
+            bookingMsg.style.color = 'green';
+            bookingMsg.textContent = 'Saving...';
+            confirmBtn.disabled = true;
+
+            const fm = new FormData(bookingForm);
+            const payload = {};
+            fm.forEach((v,k) => payload[k] = v);
+
+            let hasError = false;
+            if (!payload.guest_name || payload.guest_name.trim().length < 2) { showError('err-name'); hasError = true; }
+            if (!payload.guest_email || !/^\S+@\S+\.\S+$/.test(payload.guest_email)) { showError('err-email'); hasError = true; }
+            if (!payload.checkin) { showError('err-checkin'); hasError = true; }
+            if (!payload.checkout) { showError('err-checkout'); hasError = true; }
+            if (payload.checkin && payload.checkout && new Date(payload.checkin) >= new Date(payload.checkout)) {
+              showError('err-checkout'); hasError = true;
+            }
+
+            if (hasError) {
+              bookingMsg.style.color = 'red';
+              bookingMsg.textContent = 'Please correct the highlighted fields.';
+              confirmBtn.disabled = false;
+              return;
+            }
+
+            try {
+              const resp = await fetch('book.php', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify(payload)
+              });
+
+              const data = await resp.json();
+
+              if (!resp.ok || !data.status || data.status === 'error') {
+                bookingMsg.style.color = 'red';
+                bookingMsg.textContent = data.message || 'Failed to save booking.';
+                if (data.errors && Array.isArray(data.errors)) bookingMsg.textContent += ' ' + data.errors.join(' ');
+                confirmBtn.disabled = false;
+                return;
+              }
+
+              bookingMsg.style.color = 'green';
+              bookingMsg.textContent = 'Booked ✅ Confirmation ID: ' + (data.booking_id || '—');
+
+              setTimeout(() => {
+                hideModal();
+                alert('Booking confirmed! ID: ' + (data.booking_id || '—'));
+              }, 900);
+
+            } catch (err) {
+              console.error(err);
+              bookingMsg.style.color = 'red';
+              bookingMsg.textContent = 'Network or server error.';
+            } finally {
+              confirmBtn.disabled = false;
+            }
+          });
+
+          document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape' && modal.getAttribute('aria-hidden') === 'false') hideModal();
+          });
+        })();
+    </script>
+
+</body>
+</html>

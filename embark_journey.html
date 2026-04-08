@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Embark on a Journey</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="embark.css" />
+</head>
+<body>
+    <div class="journey-container">
+        <header class="journey-header">
+            <h1>Embark on a Journey</h1>
+            <p>Discover new horizons and create unforgettable memories.</p>
+        </header>
+        <main class="journey-content">
+            <section class="journey-section">
+                <h2>A Journey of Discovery</h2>
+                <img src="scene1.webp" alt="A scenic landscape" class="journey-image">
+                <p>
+                    Our journeys are designed to take you beyond the ordinary, to immerse you in
+                    the heart of a destination.  We believe that travel is not just about seeing
+                    new places, but about experiencing them, connecting with them, and
+                    discovering yourself in the process.
+                </p>
+            </section>
+            <section class="journey-section">
+                <h2>Tailored Experiences</h2>
+                <img src="explore.jpg" alt="People exploring a city" class="journey-image">
+                <p>
+                    Every journey is unique, crafted to your interests, your pace, and your
+                    dreams. Whether you seek adventure in the mountains, tranquility by the
+                    sea, or the vibrant energy of a bustling city, we have the perfect
+                    itinerary for you.
+                </p>
+            </section>
+            <section class="journey-section">
+                <h2>Unforgettable Memories</h2>
+                <img src="group.jpg" alt="A group of people on a boat" class="journey-image">
+                <p>
+                    We curate experiences that will stay with you long after the journey
+                    ends.  From breathtaking landscapes to authentic cultural encounters,
+                    every moment is an opportunity to create a lasting memory.
+                </p>
+            </section>
+            <a href="index.html#home" class="back-to-home"><i class="ri-arrow-left-s-line"></i> Back to Home</a>
+        </main>
+        <footer class="journey-footer">
+            &copy; 2025 Embark on a Journey. All rights reserved.
+        </footer>
+    </div>
+    <script>
+     
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+
+                document.querySelector(this.getAttribute('href')).scrollIntoView({
+                    behavior: 'smooth'
+                });
+            });
+        });
+    </script>
+</body>
+</html>

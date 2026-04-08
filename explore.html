@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link
+        href="https://cdn.jsdelivr.net/npm/remixicon@3.5.0/fonts/remixicon.css"
+        rel="stylesheet"
+    />
+    <link rel="stylesheet" href="explore_styles.css" />
+    <title>Velvet Meridian - Our Story</title>
+</head>
+<body>
+    <nav class="nav-wrapper">
+        <div class="nav__bar">
+            <div class="nav__header">
+                <a href="index.html" class="logo nav__logo">
+                    <div class="logo__icon">H</div>
+                    <span class="logo__text">HOTEL<br /><span class="logo__brand">Velvet Meridian</span></span>
+                </a>
+                <button class="nav__menu__btn" id="menu-btn" aria-expanded="false" aria-controls="nav-links">
+                    <i class="ri-menu-line"></i>
+                </button>
+            </div>
+            
+        </div>
+    </nav>
+
+    <main class="section__container story-details__container">
+        <div class="story-details__header">
+            <h2 class="section__header">Where Heritage Meets Modernity</h2>
+            <p class="section__subheader">Our Enduring Story</p>
+        </div>
+        <div class="story-details__content">
+            <div class="story-details__image-wrapper">
+                <img src="full.jpg" alt="Hotel Velvet Meridian History" class="story-details__main-image">
+            </div>
+            <p class="story-details__description section__description">
+                Step into the world of Velvet Meridian, where the echoes of history resonate
+                through its meticulously designed spaces.  Our story began in [Year], with
+                a vision to create a sanctuary that embodies both timeless elegance and
+                contemporary sophistication.
+            </p>
+            <p class="story-details__description section__description">
+                From its humble beginnings as [Original Building/Land Use], Velvet Meridian
+                has evolved into a landmark of luxury.  The architecture seamlessly blends
+                traditional craftsmanship with modern aesthetics, a testament to our commitment
+                to preserving heritage while embracing innovation.
+            </p>
+
+            <h3 class="story-details__history-title">A Legacy of Excellence</h3>
+            <p class="story-details__description section__description">
+                Over the decades, Velvet Meridian has played host to countless memorable
+                moments.  We have welcomed dignitaries, celebrated milestones, and provided
+                a haven for travelers from around the globe.  Our dedication to impeccable
+                service and attention to detail has earned us numerous accolades and the
+                loyalty of our cherished guests.
+            </p>
+
+            <h3 class="story-details__vision-title">Our Vision for the Future</h3>
+            <p class="story-details__description section__description">
+                As we look to the future, Velvet Meridian remains committed to providing
+                unparalleled experiences.  We will continue to evolve, embracing new technologies
+                and trends, while staying true to our core values of luxury, comfort, and
+                personalized service.  Our goal is to not only meet but exceed the expectations
+                of every guest, creating memories that will last a lifetime.
+            </p>
+             <div class="story-details__image-gallery">
+                <img src="lobby.jpeg" alt="Hotel Lobby">
+                <img src="historic_view.jpg" alt="Historic Architecture">
+                <img src="dining area.jpg" alt="Dining Area">
+            </div>
+            <p class="story-details__description section__description">
+                We invite you to be a part of our continuing story.  Experience the allure of
+                Velvet Meridian, where every stay is a chapter in a tale of timeless elegance
+                and exceptional hospitality.
+            </p>
+        </div>
+        <a href="index.html#about" class="story-details__back-link"><i class="ri-arrow-left-s-line"></i> Back to Discover</a>
+    </main>
+
+    <footer class="footer">
+        <div class="footer__container">
+            <div class="footer__col">
+                <a href="index.html#home" class="footer__logo logo">
+                    <div class="logo__icon">H</div>
+                    <span class="logo__text">HOTEL<br /><span class="logo__brand">Velvet Meridian</span></span>
+                </a>
+                <p class="footer__description">
+                    Experience the epitome of luxury and comfort. Your journey to an unforgettable stay begins here.
+                </p>
+                <ul class="footer__socials">
+                    <li><a href="#"><i class="ri-youtube-fill"></i></a></li>
+                    <li><a href="#"><i class="ri-instagram-line"></i></a></li>
+                    <li><a href="#"><i class="ri-facebook-fill"></i></a></li>
+                    <li><a href="#"><i class="ri-linkedin-fill"></i></a></li>
+                </ul>
+            </div>
+            <div class="footer__col">
+                <h4>Services</h4>
+                <ul class="footer__links">
+                    <li><a href="#">Online Booking</a></li>
+                    <li><a href="#">Concierge Services</a></li>
+                    <li><a href="#">In-Room Dining</a></li>
+                    <li><a href="#">Special Offers</a></li>
+                    <li><a href="#">Event Planning</a></li>
+                </ul>
+            </div>
+            <div class="footer__col footer__contact-info">
+                <h4>Contact Us</h4>
+                <ul>
+                    <li><i class="ri-phone-fill"></i><p>+91 9876543210</p></li>
+                    <li><i class="ri-mail-line"></i><p>info@hotelvelvetmeridian.com</p></li>
+                    <li><i class="ri-map-pin-2-fill"></i><p>123 Luxury Lane, City Center, State</p></li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer__bar">
+            &copy; 2025 Velvet Meridian. All rights reserved.
+        </div>
+    </footer>
+
+    <script>
+        document.getElementById('menu-btn').addEventListener('click', function() {
+            document.getElementById('nav-links').classList.toggle('active');
+            this.setAttribute('aria-expanded', this.getAttribute('aria-expanded') === 'false' ? 'true' : 'false');
+        });
+
+       
+        document.querySelectorAll('a[data-scroll]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+
+                document.querySelector(this.getAttribute('href')).scrollIntoView({
+                    behavior: 'smooth'
+                });
+
+               
+                const menuBtn = document.getElementById('menu-btn');
+                const navLinks = document.getElementById('nav-links');
+                if (navLinks.classList.contains('active')) {
+                    navLinks.classList.remove('active');
+                    menuBtn.setAttribute('aria-expanded', 'false');
+                }
+            });
+        });
+    </script>
+</body>
+</html>
